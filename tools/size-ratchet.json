@@ -1,0 +1,8 @@
+{
+  "maxLines": 600,
+  "legacyBaselines": {
+    "legacy/auto-pilot/scripts/validate_receipt.py": 818,
+    "legacy/auto-pilot/scripts/history.mjs": 667,
+    "legacy/auto-pilot/scripts/history-materialize.mjs": 602
+  }
+}

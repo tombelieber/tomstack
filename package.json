@@ -23,7 +23,8 @@
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-plugin-version.mjs",
     "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
-    "check": "npm run test:auto-pilot && npm run test:impact-aware-qa && npm run test:claude-clean-reborn && node scripts/check-repo.mjs && npm run pack:dry",
+    "check": "node tools/run-checks.mts",
+    "test": "node tools/run-checks.mts --tests-only",
     "test:auto-pilot": "node --test legacy/auto-pilot/tests/receipt-validator.test.mjs",
     "test:impact-aware-qa": "node --test skills/engineering/impact-aware-qa/tests/receipt-v2.test.mjs",
     "test:claude-clean-reborn": "python3 -B -m unittest discover -s skills/productivity/claude-clean-reborn/tests -v",
@@ -34,7 +35,10 @@
     "test:harness": "node --test test/*.test.mts",
     "test:product-demo-studio": "python3 -B -m unittest discover -s skills/productivity/product-demo-studio/tests -v",
     "test:orphan-reaper": "bash orphan-reaper/test/skill-sync.sh",
-    "check:fast": "npm run lint && npm run typecheck && npm run test:harness"
+    "check:arch": "node tools/arch-lint.mts",
+    "check:fast": "node tools/arch-lint.mts && biome check .",
+    "check:plugin": "node tools/check-plugin.mts",
+    "verify:affected": "node tools/verify-affected.mts"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

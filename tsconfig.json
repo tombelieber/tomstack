@@ -3,6 +3,7 @@
     "target": "ES2025",
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
+    "allowJs": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "noEmit": true,
