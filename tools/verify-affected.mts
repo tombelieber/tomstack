@@ -20,7 +20,7 @@ const suitePaths = [
   ["auto-pilot", "test:auto-pilot", ["legacy/auto-pilot/"]],
 ] as const;
 const sharedHarness = new Set(["package.json", "tools/arch-lint.mts", "tools/run-checks.mts"]);
-const harnessConfig = new Set(["tsconfig.json", "biome.json"]);
+const harnessConfig = new Set(["tsconfig.json", "biome.json", ".nvmrc"]);
 const packScripts = new Set(["scripts/check-repo.mjs", "scripts/sync-plugin-version.mjs"]);
 const docNames = new Set(["README.md", "AGENTS.md", "CONTRIBUTING.md", "CHANGELOG.md"]);
 
@@ -87,6 +87,7 @@ export function planVerification(changedFiles: string[]): VerificationPlan {
       tests.add("test:harness");
       if (file.endsWith(".mts")) runTypecheck = true;
       if (packScripts.has(file)) requiredGates.add("npm run pack:dry");
+      if (file === "scripts/local-release.mts") requiredGates.add("npm run ship -- --dry-run");
     }
     if (
       file.startsWith(".claude-plugin/") ||

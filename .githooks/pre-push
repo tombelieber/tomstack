@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+set -eu
+
+# Local-first pre-push gate: full architecture lint, Biome, TypeScript, all test suites, and pack dry-run.
+npm run check
+
+# When pushed commits touch plugin manifests or skill metadata, run strict Claude plugin validation if available.
+base_ref=""
+if git rev-parse --verify --quiet '@{upstream}' >/dev/null 2>&1; then
+  base_ref='@{upstream}'
+elif git rev-parse --verify --quiet origin/main >/dev/null 2>&1; then
+  base_ref='origin/main'
+fi
+
+if [ -n "$base_ref" ]; then
+  if git diff --name-only "$base_ref..HEAD" -- .claude-plugin .agents skills package.json | grep -q .; then
+    npm run check:plugin -- --allow-missing
+  fi
+fi

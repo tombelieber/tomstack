@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 import { checkRepoContract } from "../scripts/check-repo.mjs";
 import { checkDocFreshness } from "./lint/doc-freshness.mts";
 import { walkFiles } from "./lint/files.mts";
+import { checkLocalCiPolicy } from "./lint/local-ci-policy.mts";
 import { checkOrphanReaperContract } from "./lint/orphan-reaper-contract.mts";
 import { checkScriptSyntax } from "./lint/script-syntax.mts";
 import { checkSizeRatchet } from "./lint/size-ratchet.mts";
@@ -17,6 +18,7 @@ export interface LintArchitectureOptions {
   runDocFreshness?: boolean;
   runSizeRatchet?: boolean;
   runScriptSyntax?: boolean;
+  runLocalCiPolicy?: boolean;
 }
 
 export interface LintArchitectureResult {
@@ -32,6 +34,7 @@ export function lintArchitecture(
     runDocFreshness = true,
     runSizeRatchet = true,
     runScriptSyntax = true,
+    runLocalCiPolicy = true,
   }: LintArchitectureOptions = {},
 ): LintArchitectureResult {
   const violations: ArchViolation[] = [];
@@ -85,6 +88,7 @@ export function lintArchitecture(
     );
   }
   if (runScriptSyntax) checkScriptSyntax(root, violations);
+  if (runLocalCiPolicy) checkLocalCiPolicy(root, violations);
   return { filesChecked: modules.length, promotedCount, totalCount, violations };
 }
 

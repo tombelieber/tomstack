@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test, type TestContext } from "node:test";
@@ -17,8 +17,20 @@ function fixture(t: TestContext) {
 
   write(
     "package.json",
-    JSON.stringify({ version: "1.0.0", scripts: { check: "node tools/arch-lint.mts" } }),
+    JSON.stringify({
+      version: "1.0.0",
+      engines: { node: ">=26.0.0" },
+      scripts: { check: "node tools/arch-lint.mts" },
+    }),
   );
+  write(".nvmrc", "26\n");
+  for (const [file, command] of [
+    [".githooks/pre-commit", "npm run check:fast"],
+    [".githooks/pre-push", "npm run check"],
+  ]) {
+    write(file, "#!/usr/bin/env sh\nset -eu\n" + command + "\n");
+    chmodSync(join(root, file), 0o755);
+  }
   write(".claude-plugin/plugin.json", JSON.stringify({ version: "1.0.0", skills: [] }));
   write(
     ".claude-plugin/marketplace.json",
@@ -72,6 +84,57 @@ test("Tomstack passes architecture lint", () => {
   assert.ok(result.filesChecked > 0);
   assert.ok(result.promotedCount > 0);
   assert.ok(result.totalCount >= result.promotedCount);
+});
+
+test("local CI policy rejects GitHub workflows and Lefthook config", (t) => {
+  const { root, write } = fixture(t);
+  const files = [".github/workflows/ci.yml", ".github/workflows/nested/release.yaml", "lefthook.yml"];
+  for (const path of [...files, ".github/workflows/README.md"]) write(path, "");
+  assert.deepEqual(
+    lintArchitecture(root).violations.map(({ rule, file }) => [rule, file]),
+    files.map((file) => ["local-ci-policy", file]),
+  );
+  assert.deepEqual(lintArchitecture(root, { runLocalCiPolicy: false }).violations, []);
+});
+
+test("local CI policy requires both hooks to exist and be executable", (t) => {
+  const { root } = fixture(t);
+  rmSync(join(root, ".githooks/pre-commit"));
+  chmodSync(join(root, ".githooks/pre-push"), 0o644);
+  const { violations } = lintArchitecture(root);
+  assert.deepEqual(
+    violations.map(({ rule, file }) => [rule, file]),
+    [".githooks/pre-commit", ".githooks/pre-push"].map((file) => ["local-ci-policy", file]),
+  );
+  assert.match(violations[0].message, /missing/);
+  assert.match(violations[1].message, /not executable/);
+});
+
+test("local CI policy rejects comments and different npm scripts as hook commands", (t) => {
+  const { root, write } = fixture(t);
+  write(".githooks/pre-commit", "# npm run check:fast\nnpm run check\n");
+  write(".githooks/pre-push", "npm run check:fast\nnpm run check:plugin -- --allow-missing\n");
+  const { violations } = lintArchitecture(root);
+  assert.deepEqual(
+    violations.map(({ rule, file }) => [rule, file]),
+    [".githooks/pre-commit", ".githooks/pre-push"].map((file) => ["local-ci-policy", file]),
+  );
+  assert.match(violations[0].message, /npm run check:fast/);
+  assert.match(violations[1].message, /npm run check"/);
+});
+
+test("local CI policy requires a Node pin matching engines.node", (t) => {
+  const { root, write } = fixture(t);
+  write(".nvmrc", "v26.15.0\n");
+  assert.deepEqual(lintArchitecture(root).violations, []);
+
+  write(".nvmrc", "24\n");
+  const { violations } = lintArchitecture(root);
+  assert.deepEqual(violations.map(({ rule, file }) => [rule, file]), [["local-ci-policy", ".nvmrc"]]);
+  assert.match(violations[0].message, /24.*engines\.node.*>=26\.0\.0/);
+
+  rmSync(join(root, ".nvmrc"));
+  assert.match(lintArchitecture(root).violations[0].message, /missing/);
 });
 
 test("the exported skill contract requires each promoted name in the source map", (t) => {

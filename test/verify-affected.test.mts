@@ -58,6 +58,7 @@ test("harness files and root tooling config run harness tests and typecheck", ()
     ".githooks/pre-commit",
     "tsconfig.json",
     "biome.json",
+    ".nvmrc",
   ]) {
     const plan = planVerification([path]);
     assert.deepEqual(plan.scopes, ["harness"]);
@@ -96,6 +97,18 @@ test("script edits select harness tests, with independent typecheck and packagin
         : [],
     );
   }
+});
+
+test("release entry point changes require the release dry-run gate", () => {
+  const path = "scripts/local-release.mts";
+  assert.deepEqual(planVerification([path]), {
+    changedFiles: [path],
+    scopes: ["scripts"],
+    runTypecheck: true,
+    runAllTests: false,
+    testScripts: ["test:harness"],
+    requiredGates: ["npm run ship -- --dry-run"],
+  });
 });
 
 test("plugin metadata requires strict validation and packaging, in addition to any selected suite", () => {

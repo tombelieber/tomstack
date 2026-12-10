@@ -52,3 +52,29 @@ initial `0.1.0` bootstrap, every behavioral skill change needs a Changeset. Run
 
 `scripts/link-skills.sh` is maintainer-only local linking, not the public
 installer. It must not silently delete an existing non-symlink skill directory.
+
+## Canonical local commands
+
+| Goal | Command |
+| --- | --- |
+| Fast architecture and Biome gate for pre-commit | `npm run check:fast` |
+| Full gate for pre-push, including typecheck, tests, and package dry-run | `npm run check` |
+| Select verification and list required follow-up gates for the current diff | `npm run verify:affected` |
+| Validate the Claude plugin in strict mode | `npm run check:plugin` |
+| Create an isolated worktree with dependencies installed | `npm run worktree:new -- <branch>` |
+| Check release readiness and report pending Changesets | `npm run check:local` |
+| Verify and preview the local Changesets release | `npm run ship -- --dry-run` |
+
+## Hard invariants
+
+- `npm run check:arch` verifies the skill distribution contract in
+  `scripts/check-repo.mjs`, Orphan Reaper version and CLI metadata parity, and
+  real files and directories in distribution snapshots.
+- Static relative imports resolve without cycles. Skill runtime imports stay
+  within their owner and outside legacy runtimes.
+- Documentation links, npm commands, and steering paths resolve. The
+  600-line source limit and legacy baselines are in `tools/size-ratchet.json`.
+  The gate also checks Bash and Python syntax for the repository scripts.
+- `.githooks/pre-commit` and `.githooks/pre-push` are executable and invoke the
+  canonical gates. CI runs locally without GitHub Actions workflows or Lefthook.
+  The major in `.nvmrc` matches `engines.node` in `package.json`.

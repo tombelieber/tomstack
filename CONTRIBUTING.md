@@ -10,10 +10,11 @@ For a promoted behavioral skill change:
    needs.
 2. Add observable tests for deterministic helpers. Prefer scenario outcomes
    over assertions that merely match documentation wording.
-3. Add a Changeset and run `npm run check`.
-4. Run `claude plugin validate . --strict` when the Claude CLI is available;
-   report it as unavailable rather than silently skipping or installing a new
-   global tool.
+3. Add a Changeset. Run `npm run verify:affected` and its required follow-up
+   gates.
+4. Run `npm run check` before handing off the change.
+5. Run `npm run check:plugin` for strict Claude plugin validation. Report it
+   as unavailable if the Claude CLI is missing.
 
 Keep existing invocation policy and public skill names stable unless the change
 explicitly requires a migration. Never copy a repository-specific QA map into a

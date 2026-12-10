@@ -20,6 +20,7 @@
     "legacy/"
   ],
   "scripts": {
+    "prepare": "node tools/setup-hooks.mts",
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-plugin-version.mjs",
     "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
@@ -38,7 +39,9 @@
     "check:arch": "node tools/arch-lint.mts",
     "check:fast": "node tools/arch-lint.mts && biome check .",
     "check:plugin": "node tools/check-plugin.mts",
-    "verify:affected": "node tools/verify-affected.mts"
+    "verify:affected": "node tools/verify-affected.mts",
+    "check:local": "node scripts/local-release.mts check",
+    "ship": "node scripts/local-release.mts ship"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",

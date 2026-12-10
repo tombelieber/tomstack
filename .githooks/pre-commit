@@ -1,0 +1,5 @@
+#!/usr/bin/env sh
+set -eu
+
+# Sub-second architectural, hygiene, and Biome guardrail before commit.
+npm run check:fast

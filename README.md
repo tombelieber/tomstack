@@ -108,13 +108,27 @@ can install `app-canvas@app-canvas` without Tomstack.
 
 ## Maintainer workflow
 
-Use Node.js/npm and Python 3.10+ (`python3`) for the repository checks.
+Use Node.js 26 as pinned in `.nvmrc` and Python 3.10+ (`python3`). Install
+dependencies with `npm ci`, which also activates the versioned Git hooks.
 
 ```bash
-npm install
+nvm use
+npm ci
+npm run verify:affected
 npm run check
-claude plugin validate . --strict
+npm run check:plugin
 ```
+
+Create an isolated checkout with `npm run worktree:new -- <branch>`. Use
+`npm run check:local` to check release readiness and list pending Changesets.
+Preview the release with `npm run ship -- --dry-run`. On clean `main` with
+pending Changesets and the Claude CLI installed, `npm run ship` versions the
+package and plugin, commits the release, and creates the Git tag. Add
+`--push` via `npm run ship -- --push` to publish the commit and tag to
+`origin/main`. The Changesets changelog generator uses `GITHUB_TOKEN` when
+release notes reference GitHub PRs or commits.
+For JSON without npm's command banner, use
+`npm --silent run ship -- --dry-run --json`.
 
 Add new work under `skills/in-progress`. Promotion into `engineering` or
 `productivity` requires root and bucket README entries, a human-facing docs
