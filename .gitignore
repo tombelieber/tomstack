@@ -3,3 +3,6 @@ node_modules/
 !.claude/CLAUDE.md
 docs/plans/
 .tmp/
+__pycache__/
+*.pyc
+.tsbuildinfo

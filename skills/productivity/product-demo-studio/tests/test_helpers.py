@@ -8,7 +8,7 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parents[1]
 
 def run(script, *args):
-    return subprocess.run([sys.executable, str(SKILL/'scripts'/script), *map(str,args)], capture_output=True, text=True, timeout=120)
+    return subprocess.run([sys.executable, "-B", str(SKILL/'scripts'/script), *map(str,args)], capture_output=True, text=True, timeout=120)
 
 class Helpers(unittest.TestCase):
     def setUp(self):

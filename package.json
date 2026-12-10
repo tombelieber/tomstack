@@ -2,6 +2,7 @@
   "name": "tomstack-skills",
   "version": "0.7.0",
   "private": true,
+  "type": "module",
   "description": "Tom Tang's canonical monorepo for maintained agent skills.",
   "repository": {
     "type": "git",
@@ -26,11 +27,24 @@
     "test:auto-pilot": "node --test legacy/auto-pilot/tests/receipt-validator.test.mjs",
     "test:impact-aware-qa": "node --test skills/engineering/impact-aware-qa/tests/receipt-v2.test.mjs",
     "test:claude-clean-reborn": "python3 -B -m unittest discover -s skills/productivity/claude-clean-reborn/tests -v",
-    "pack:dry": "npm pack --dry-run --json"
+    "pack:dry": "npm pack --dry-run --json",
+    "lint": "biome check .",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "worktree:new": "node tools/worktree-new.mts",
+    "test:harness": "node --test test/*.test.mts",
+    "test:product-demo-studio": "python3 -B -m unittest discover -s skills/productivity/product-demo-studio/tests -v",
+    "test:orphan-reaper": "bash orphan-reaper/test/skill-sync.sh",
+    "check:fast": "npm run lint && npm run typecheck && npm run test:harness"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
     "@changesets/changelog-github": "^0.7.0",
-    "@changesets/cli": "^2.30.0"
+    "@changesets/cli": "^2.30.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   },
-  "packageManager": "npm@10.9.4"
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "packageManager": "npm@11.21.3"
 }
