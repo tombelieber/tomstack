@@ -1,12 +1,48 @@
-# Tomstack
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logo-light.svg">
+    <img alt="Tomstack" src="./docs/assets/logo-dark.svg" width="420">
+  </picture>
+</p>
 
-Tom Tang's canonical collection of reusable agent skills, plus the public
-marketplace for standalone agent tools.
+<h3 align="center">Canonical collection of reusable AI agent skills &amp; public tool marketplace.</h3>
+<p align="center">One versioned registry for Claude Code, Codex, and Agent Skills harnesses &mdash; zero metadata drift across repos.</p>
 
-Skills are maintained together here so invocation metadata, documentation,
-release versions, and install paths do not drift one repository at a time.
-Standalone products keep their own repositories when they have a CLI, runtime,
-MCP server, or independent release lifecycle.
+<p align="center">
+  <a href="#install-the-skills"><strong>Install</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#skills"><strong>11 Skills</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#standalone-tools-marketplace"><strong>Marketplace</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#maintainer-workflow"><strong>Maintainer Workflow</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tombelieber/tomstack/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/tombelieber/tomstack?style=flat-square&color=4F46E5&logo=github&logoColor=white&label=Stars"></a>
+  <a href="./package.json"><img alt="Version 0.7.0" src="https://img.shields.io/badge/Version-0.7.0-38BDF8?style=flat-square"></a>
+  <a href="./skills"><img alt="11 Promoted Skills" src="https://img.shields.io/badge/Skills-11%20Promoted-34D399?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-E3B341?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://x.com/Tangwingho"><img alt="Follow @Tangwingho on X" src="https://img.shields.io/badge/X%20%40Tangwingho-000000?style=for-the-badge&logo=x&logoColor=white"></a>
+  <a href="https://www.threads.com/@tomtang3.ai"><img alt="Follow @tomtang3.ai on Threads" src="https://img.shields.io/badge/Threads%20%40tomtang3.ai-101010?style=for-the-badge&logo=threads&logoColor=white"></a>
+</p>
+
+<p align="center">
+  &#11088; <em>Star this repo if you manage reusable skills across Claude Code and Codex.</em>
+</p>
+
+---
+
+<p align="center">
+  <img src="./docs/assets/ecosystem.svg" alt="Tomstack Distribution Layer: Install Routes, 11 Canonical Skills, and 6 Standalone Tools" width="100%" />
+</p>
+
+<p align="center"><em>Skills are maintained together here so invocation metadata, docs, release versions, and install paths never drift. Standalone products keep their own repos when they ship a CLI, runtime, or MCP server.</em></p>
+
+---
 
 ## Install the skills
 
@@ -34,6 +70,8 @@ Install or update one skill:
 npx skills@latest add tombelieber/tomstack --skill <name>
 npx skills@latest update <name>
 ```
+
+---
 
 ## Skills
 
@@ -69,6 +107,8 @@ and `skills/deprecated`; they are not shipped in the managed plugin.
 
 [Source map and compatibility boundaries](./docs/SOURCES.md)
 
+---
+
 ## Standalone tools marketplace
 
 These products retain independent repositories and releases because they ship
@@ -93,6 +133,10 @@ claude plugin install chatgpt-share-dump@tomstack
 claude plugin install pain-point-mining-agent@tomstack
 ```
 
+<details>
+<summary><strong>Migration &amp; Compatibility Notes (backup, app-canvas)</strong></summary>
+<br />
+
 The backup listing is now `backup@tomstack`; its repository and
 `claude-backup` component namespace stay the same. The marketplace records
 `claude-backup` → `backup` in its rename history. After updating the marketplace,
@@ -106,7 +150,15 @@ to install its standalone skill. The existing `app-canvas@tomstack` marketplace
 listing remains a direct link to that repository for compatibility; new users
 can install `app-canvas@app-canvas` without Tomstack.
 
+</details>
+
+---
+
 ## Maintainer workflow
+
+<details>
+<summary><strong>Local verification, worktrees, and release steps</strong></summary>
+<br />
 
 Use Node.js 26 as pinned in `.nvmrc` and Python 3.10+ (`python3`). Install
 dependencies with `npm ci`, which also activates the versioned Git hooks.
@@ -139,4 +191,10 @@ For local development, `scripts/link-skills.sh` links repository skills into
 refuses to replace existing directories unless `--replace` is provided, in
 which case it moves them to timestamped backups first.
 
-MIT © 2026 Tom Tang
+</details>
+
+---
+
+## License
+
+[MIT](./LICENSE) &mdash; Built by Tom Tang ([X `@Tangwingho`](https://x.com/Tangwingho) &middot; [Threads `@tomtang3.ai`](https://www.threads.com/@tomtang3.ai) &middot; [GitHub `@tombelieber`](https://github.com/tombelieber)).

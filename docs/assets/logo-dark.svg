@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="112" viewBox="0 0 520 112" fill="none">
+  <title>Tomstack</title>
+  <rect x="8" y="16" width="80" height="80" rx="20" fill="#111827"/>
+  <rect x="22" y="30" width="52" height="12" rx="4" fill="#38BDF8"/>
+  <rect x="22" y="50" width="52" height="12" rx="4" fill="#818CF8"/>
+  <rect x="22" y="70" width="36" height="12" rx="4" fill="#34D399"/>
+  <text x="108" y="68" fill="#111827" font-family="system-ui, -apple-system, BlinkMacSystemFont, sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5">TOMSTACK</text>
+  <text x="110" y="92" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, monospace" font-size="13.5" font-weight="700" letter-spacing="1.8">REUSABLE AI AGENT SKILLS · MARKETPLACE</text>
+</svg>
