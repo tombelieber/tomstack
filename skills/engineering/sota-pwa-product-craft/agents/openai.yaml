@@ -1,0 +1,4 @@
+interface:
+  display_name: "SOTA PWA Product Craft"
+  short_description: "Build zero-overflow PWAs with async motion and stack routing"
+  default_prompt: "Use $sota-pwa-product-craft when building or reviewing a web app or PWA frontend so layout, micro-interactions, navigation stack, async states, and mobile viewport checks meet SOTA standards."

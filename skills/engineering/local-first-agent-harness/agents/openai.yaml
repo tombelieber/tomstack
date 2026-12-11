@@ -1,0 +1,4 @@
+interface:
+  display_name: "Local-First Agent Harness"
+  short_description: "Keep dev, check, and ship loops fast with speed budgets"
+  default_prompt: "Use $local-first-agent-harness to audit or upgrade this repository's local verification speed, worktree isolation, deterministic lints, and speed-budget telemetry."

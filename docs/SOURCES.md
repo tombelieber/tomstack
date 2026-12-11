@@ -10,6 +10,8 @@ install path.
 | `auto-pilot` | `skills/engineering/auto-pilot` | [`tombelieber/codex-auto-pilot`](https://github.com/tombelieber/codex-auto-pilot) owns the installer, optional legacy history/receipts, and standalone Codex plugin; the active skill is guidance only |
 | `batch-grill-me` | `skills/engineering/batch-grill-me` | Bundled decision-clarification dependency, also distributed by `codex-auto-pilot` |
 | `impact-aware-qa` | `skills/engineering/impact-aware-qa` | [`tombelieber/impact-aware-qa`](https://github.com/tombelieber/impact-aware-qa) is a frozen historical distribution that redirects here |
+| `local-first-agent-harness` | `skills/engineering/local-first-agent-harness` | Promoted from the local agent skill library with Pillar 8 anti-decay budgets & $0 telemetry |
+| `sota-pwa-product-craft` | `skills/engineering/sota-pwa-product-craft` | Promoted cross-repo PWA UI/UX craft playbook distilled from Corner Club & starter iterations |
 | `ui-mr-visual-review` | `skills/engineering/ui-mr-visual-review` | Promoted from the previously local-only Codex and Claude skill |
 | `backup` | `skills/productivity/backup` | [`tombelieber/claude-backup`](https://github.com/tombelieber/claude-backup) still owns the CLI, scheduler, npm package, and standalone Claude plugin |
 | `chatgpt-share-dump` | `skills/productivity/chatgpt-share-dump` | [`tombelieber/chatgpt-share-dump`](https://github.com/tombelieber/chatgpt-share-dump) still owns the CLI, tracked installer, and archive implementation |

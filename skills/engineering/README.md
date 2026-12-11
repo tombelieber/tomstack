@@ -10,4 +10,6 @@ Promoted skills for software delivery and repository verification.
 
 - **[batch-grill-me](./batch-grill-me/SKILL.md):** Clarify consequential goal and spec decisions together before implementation.
 - **[impact-aware-qa](./impact-aware-qa/SKILL.md):** Choose the smallest sufficient repository verification without losing correctness.
+- **[local-first-agent-harness](./local-first-agent-harness/SKILL.md):** Keep dev, check, test, and ship loops in seconds with anti-decay budgets and $0 telemetry.
+- **[sota-pwa-product-craft](./sota-pwa-product-craft/SKILL.md):** Apply mobile zero-overflow, stack routing, async motion, and live viewport standards.
 - **[ui-mr-visual-review](./ui-mr-visual-review/SKILL.md):** Make UI changes reviewable with comparable Before/After images in PR and MR descriptions.
