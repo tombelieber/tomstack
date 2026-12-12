@@ -1,0 +1,4 @@
+interface:
+  display_name: "OSS README & Demo Video"
+  short_description: "Hypit-grade READMEs with auto-captured non-slop demo videos"
+  default_prompt: "Use $oss-readme-video to upgrade or wrap up this repository's README to a Hypit-grade landing page, asking upfront whether to auto-record a non-slop product demo video."

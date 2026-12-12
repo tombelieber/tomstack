@@ -11,6 +11,7 @@ install path.
 | `batch-grill-me` | `skills/engineering/batch-grill-me` | Bundled decision-clarification dependency, also distributed by `codex-auto-pilot` |
 | `impact-aware-qa` | `skills/engineering/impact-aware-qa` | [`tombelieber/impact-aware-qa`](https://github.com/tombelieber/impact-aware-qa) is a frozen historical distribution that redirects here |
 | `local-first-agent-harness` | `skills/engineering/local-first-agent-harness` | Promoted from the local agent skill library with Pillar 8 anti-decay budgets & $0 telemetry |
+| `oss-readme-video` | `skills/engineering/oss-readme-video` | New canonical de-facto README studio combining Hypit-grade landing-page READMEs with auto-captured non-slop product demo videos and bespoke non-canned audio |
 | `sota-pwa-product-craft` | `skills/engineering/sota-pwa-product-craft` | Promoted cross-repo PWA UI/UX craft playbook distilled from Corner Club & starter iterations |
 | `ui-mr-visual-review` | `skills/engineering/ui-mr-visual-review` | Promoted from the previously local-only Codex and Claude skill |
 | `backup` | `skills/productivity/backup` | [`tombelieber/claude-backup`](https://github.com/tombelieber/claude-backup) still owns the CLI, scheduler, npm package, and standalone Claude plugin |
