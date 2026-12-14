@@ -1,0 +1,40 @@
+{
+  "budgets": {
+    "checkFastSec": 1,
+    "typecheckSec": 3,
+    "unitTestsSec": 8,
+    "e2eTotalSec": 60
+  },
+  "privacy": {
+    "enabled": true
+  },
+  "commands": {
+    "test": "npm run check"
+  },
+  "affectedRoutes": [
+    {
+      "pattern": "**/*.md",
+      "checks": [
+        "lint"
+      ]
+    },
+    {
+      "pattern": "**/*test*",
+      "checks": [
+        "lint",
+        "test"
+      ],
+      "shards": [
+        "unit"
+      ]
+    }
+  ],
+  "shards": {
+    "unit": [
+      "npm run test:harness"
+    ],
+    "integration": [
+      "npm run test:auto-pilot"
+    ]
+  }
+}
