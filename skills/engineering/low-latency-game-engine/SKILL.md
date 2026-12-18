@@ -44,9 +44,26 @@ Keep decompression, WASM meshopt decoding, and `ImageBitmap` decoding completely
 1. **Raw Hardware Mouse Input:** Request pointer lock with `{ unadjustedMovement: true }` to bypass OS pointer ballistics, falling back cleanly on `NotSupportedError` or legacy `TypeError`.
 2. **Immediate Edge Dispatch & Touch Locks:** Flush discrete button rising/falling edges directly to the socket before the next animation frame, and enforce gameplay-scoped `touch-action: none`, `-webkit-touch-callout: none`, `ctrlKey` wheel pinch guards, and Safari `gesture*` suppression.
 
+## 6. Single-Slot GPU Pacer, Zero-Alloc Flight Recorder & Live DO Health Monitor
+
+Eliminate first-combat and mid-match WebGL2/Metal hitches while giving operators continuous zero-touch visibility into client frame health:
+
+1. **Single-Slot Per-Frame GPU Auxiliary Pacer:**
+   - Set `renderer.debug.checkShaderErrors = false` after creating production `WebGL2` renderers so `onFirstUse()` never stalls the driver with synchronous `getProgramInfoLog` / `getShaderInfoLog` flushes.
+   - Run an off-screen boot warmup (`warmBoot`) behind the opaque loading screen after `compileAsync`: pre-size reflection/mirror render targets (`initRenderTarget`), upload static visible textures (`initTexture`), temporarily disable `frustumCulled`, mark `shadowMap.needsUpdate = true`, and execute one zero-area scissor (`setScissor(0,0,0,0)`) render pass to force all static VBOs (`bufferData`), shadow-depth shader variants, and PMREM CubeUV generation before Hangar dismissal.
+   - Arbitrate auxiliary GPU work with at most **1 expensive operation per frame**: interleave secondary `planarMirror` passes (`claimMirrorSlot()`) onto alternating frames, queue streamed `4K`/`1K` atlases in a paced FIFO (`initTexture` every 2–4 frames when idle on frame slot and previous frame `< 24 ms`), and defer mesh visibility / uniform swap to the **next** frame (`1`-frame decoupling between mipmap generation and VBO activation).
+2. **Zero-Alloc Hitch Flight Recorder & Black-Box Crash Survival:**
+   - Keep hot-loop profiling allocation-free using fixed TypedArray phase rings (`sim`, `world`, `mirror`, `render`, `hud`, `gap`) + pre-allocated hitch/worst object pools (`0` GC during smooth play).
+   - Capture multi-second (`> 1000 ms`) visible gameplay freezes alongside `33/50/120/250 ms` spikes (explicitly resetting gaps on pause/tab-hide), auto-classify root causes via `renderer.info` deltas (`programs`, `textures`, `geometries`), recent streaming tags, and `PerformanceObserver('longtask')`.
+   - Persist a compact numeric/enum black-box (`active && !cleanExit` flag + worst spikes + last event tag, `< 3 KB`, zero PII) to `localStorage` on session start, `>= 120 ms` freezes, and `webglcontextlost` so pre-reload OOM/WebContent crashes survive tab reloads.
+3. **Zero-Touch Auto-Upload & Durable Object WebSocket Health Monitor (`/monitor`):**
+   - Auto-report anonymous client telemetry via `POST /telemetry/report` (`credentials: 'omit'`, `keepalive: true`): prior-session crash recovery (`crash-recovery`), periodic active-play `heartbeat` (`15s`/`20s`, `>= 120` frames), immediate `>= 250 ms` `freeze-alert`, and idempotent `session-end` / `contextlost` flushes.
+   - Aggregate reports in SQLite (`STRICT` tables: 5-minute buckets, cause breakdown, bounded event stream, salted-IP rate limit) inside an isolated Durable Object instance, and broadcast live updates instantly over WebSocket (`/telemetry/stream`) to a strict CSP-nonced `/monitor` dashboard (zero HTTP polling).
+
 ## Verification Checklist
 
 - Confirm `viewTypedArray` preserves `.buffer === sourceBuffer` on 4-byte-aligned fixtures and falls back cleanly on unaligned legacy payloads.
 - Confirm Worker `postMessage` transfer list includes both `[slab, bitmap]`, aborts close orphaned bitmaps, and fallback runs in Node/strict CSP.
 - Assert byte-for-byte parity for zero-alloc text encoders and `< 0.00051` numeric fidelity + >45% byte savings for binary codecs.
+- Verify GPU pacer mutual exclusion (no mirror + `initTexture` collision on the same frame), zero-alloc profiler classification (`> 1000 ms` freeze survival), strict CSP compliance (`0` inline `style` attributes), and real WebSocket push updates on `/monitor`.
 - Measure concrete before/after timings, wire sizes, and real browser WebGL + multiplayer E2E latency (`0` uncaught page/console errors).
