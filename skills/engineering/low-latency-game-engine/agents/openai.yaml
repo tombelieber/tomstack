@@ -1,0 +1,4 @@
+interface:
+  display_name: "Low-Latency Browser Game Engine"
+  short_description: "Zero-copy binary views, Workers and low-latency WebGL"
+  default_prompt: "Use $low-latency-game-engine to audit and optimize binary asset loading, off-thread Transferable streaming, GPU buffer uploads, hot-loop allocations, and input-to-photon latency."
