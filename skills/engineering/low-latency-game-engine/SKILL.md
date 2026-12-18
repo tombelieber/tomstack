@@ -42,7 +42,7 @@ Keep decompression, WASM meshopt decoding, and `ImageBitmap` decoding completely
 ## 5. Input-to-Photon Latency & Game-Mode Browser Locks
 
 1. **Raw Hardware Mouse Input:** Request pointer lock with `{ unadjustedMovement: true }` to bypass OS pointer ballistics, falling back cleanly on `NotSupportedError` or legacy `TypeError`.
-2. **Immediate Edge Dispatch & Touch Locks:** Flush discrete button rising/falling edges directly to the socket before the next animation frame, and enforce gameplay-scoped `touch-action: none`, `-webkit-touch-callout: none`, `ctrlKey` wheel pinch guards, and Safari `gesture*` suppression.
+2. **Immediate Edge Dispatch & Touch Locks:** Flush discrete button rising/falling edges directly to the socket before the next animation frame, and enforce gameplay-scoped `touch-action: none`, `user-select: none`, `overscroll-behavior: none`, `-webkit-touch-callout: none`, `ctrlKey` wheel pinch guards, and Safari `gesture*` suppression.
 
 ## 6. Single-Slot GPU Pacer, Zero-Alloc Flight Recorder & Live DO Health Monitor
 
@@ -59,11 +59,12 @@ Eliminate first-combat and mid-match WebGL2/Metal hitches while giving operators
 3. **Zero-Touch Auto-Upload & Durable Object WebSocket Health Monitor (`/monitor`):**
    - Auto-report anonymous client telemetry via `POST /telemetry/report` (`credentials: 'omit'`, `keepalive: true`): prior-session crash recovery (`crash-recovery`), periodic active-play `heartbeat` (`15s`/`20s`, `>= 120` frames), immediate `>= 250 ms` `freeze-alert`, and idempotent `session-end` / `contextlost` flushes.
    - Aggregate reports in SQLite (`STRICT` tables: 5-minute buckets, cause breakdown, bounded event stream, salted-IP rate limit) inside an isolated Durable Object instance, and broadcast live updates instantly over WebSocket (`/telemetry/stream`) to a strict CSP-nonced `/monitor` dashboard (zero HTTP polling).
+   - Enforce an **Admin-Only Read / Public Write-Only Ingest** boundary by default: keep `POST /telemetry/report` public write-only (zero cookies/PII, zero readback), omit `/monitor` links from end-user player UI, protect `/monitor`, `/telemetry/summary`, and `/telemetry/stream` with **path-scoped** Cloudflare Access (never Worker-wide Access, which breaks public routes and WebSockets), and double-verify `Cf-Access-Jwt-Assertion` / `CF_Authorization` RS256 JWKS inside the Worker (`aud`, `iss`, `exp`, `nbf`, cached `/cdn-cgi/access/certs` with key-rotation cooldown, failing closed on non-local hosts; `AUD`/`ISSUER` stored strictly as runtime secrets, never committed to public Git).
 
 ## Verification Checklist
 
 - Confirm `viewTypedArray` preserves `.buffer === sourceBuffer` on 4-byte-aligned fixtures and falls back cleanly on unaligned legacy payloads.
 - Confirm Worker `postMessage` transfer list includes both `[slab, bitmap]`, aborts close orphaned bitmaps, and fallback runs in Node/strict CSP.
 - Assert byte-for-byte parity for zero-alloc text encoders and `< 0.00051` numeric fidelity + >45% byte savings for binary codecs.
-- Verify GPU pacer mutual exclusion (no mirror + `initTexture` collision on the same frame), zero-alloc profiler classification (`> 1000 ms` freeze survival), strict CSP compliance (`0` inline `style` attributes), and real WebSocket push updates on `/monitor`.
+- Verify GPU pacer mutual exclusion (no mirror + `initTexture` collision on the same frame), zero-alloc profiler classification (`> 1000 ms` freeze survival), strict CSP compliance (`0` inline `style` attributes), real WebSocket push updates on `/monitor`, and two-principal Access enforcement (public `POST /telemetry/report` returns `202`, unauthenticated read/stream blocked, authorized RS256 JWKS returns `200`/`101`, zero `/monitor` link in player UI).
 - Measure concrete before/after timings, wire sizes, and real browser WebGL + multiplayer E2E latency (`0` uncaught page/console errors).
