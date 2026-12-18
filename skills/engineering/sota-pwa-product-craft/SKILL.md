@@ -45,5 +45,10 @@ Cross-repo product and UI/UX playbook distilled from real iteration feedback. Tr
 1. **Visual OS-aware install guide:** Provide a clean 3-step visual PWA installation guide sheet tailored to iOS Safari / Android Chrome / Desktop (`InstallGuideSheet`), paired with crisp icon sets and `manifest.webmanifest`.
 2. **Zero pre-paint theme flash:** Stamp `data-theme` (`light`/`dark`) and `theme-color` meta synchronously in `<head>` before first paint (including inside embedded iframes).
 3. **Automated static guards + real mobile screenshots:**
-   - Enforce CSS/TSX layout & motion rules via deterministic lints (`mobile-overflow-layout`, `async-motion-ux`).
+   - Enforce CSS/TSX layout & motion rules via deterministic lints (`mobile-overflow-layout`, `async-motion-ux`, `pwa-social-meta`).
    - Treat real mobile viewport checks (`320px` + `390px` Playwright overflow checks + visual screenshot review of deployed pages) as mandatory before declaring UI/PWA work shipped.
+4. **OpenGraph & Social Preview Card Gate (`1200×630` `og-image.png`, `pwa-social-meta`):**
+   - Every PWA and sub-surface entry HTML (`/` and standalone game/app routes) must declare `og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:image` (pointing to a real `1200×630` `image/png` under `< 350 KB` with `og:image:width`, `og:image:height`, `og:image:alt`), plus `twitter:card="summary_large_image"` and `twitter:image`.
+   - Keep `og-image.png` out of Service Worker install precache so offline boot stays lean, and explicitly allow unauthenticated `GET` access in auth/static middleware so social crawlers always receive `HTTP 200` `image/png`.
+5. **AAA Interactive 3D & Game Client Craft Bar:**
+   - For 3D studios and browser games, pair full SOTA PWA hygiene (visual 3-step `InstallGuideSheet`, 3-way `Auto | Light | Dark` segmented control, 4-layer iOS anti-zoom lock, tap-to-copy link row + toast) with tactical game-client craft: bevelled/chamfered primary launch CTA with specular rim & energetic hover glow, frosted role/loadout telemetry strips with `tabular-nums` stats, pilot calling-card identity pill with live status beacon, and cinematic boot/verdict screens.
