@@ -49,6 +49,14 @@
         "url": "https://github.com/tombelieber/app-canvas.git"
       },
       "description": "Interactive overview of real application pages, states and flows"
+    },
+    {
+      "name": "ferret",
+      "source": {
+        "source": "github",
+        "repo": "tombelieber/ferret"
+      },
+      "description": "Root-free macOS heat-source, IOKit GPU, and AI-agent workload X-Ray CLI"
     }
   ]
 }

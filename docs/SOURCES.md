@@ -35,3 +35,9 @@ with symlinks: plugin packaging and GitHub installs must preserve real files.
 It is not a Tomstack skill or compatibility snapshot. This repository retains
 only its discovery listing and [migration guide](engineering/app-canvas.md).
 Edit and release App Canvas in its own repository without a paired Tomstack release.
+
+[Ferret](https://github.com/tombelieber/ferret) owns its canonical
+`skills/ferret` skill, native Rust CLI, `llms.txt`, Homebrew Formula,
+marketplace, and GitHub releases together. This repository retains only its
+discovery listing so agents and users can install `ferret@tomstack` or install
+the macOS binary directly from `tombelieber/ferret`.

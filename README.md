@@ -125,12 +125,14 @@ more than a skill:
 | [chatgpt-share-dump](https://github.com/tombelieber/chatgpt-share-dump) | Claude marketplace, GitHub | ChatGPT share archive CLI |
 | [pain-point-mining-agent](https://github.com/tombelieber/pain-point-mining-agent) | Claude marketplace, GitHub | Product-signal mining workflow |
 | [app-canvas](https://github.com/tombelieber/app-canvas) | GitHub CLI, its own Claude marketplace | Complete UI landscape for web and native apps; canonical skill and releases maintained independently |
+| [ferret](https://github.com/tombelieber/ferret) | macOS CLI (`install.sh`, Homebrew, GitHub), its own Claude marketplace | Root-free macOS heat-source, `IOKit` GPU, and 24h AI-agent workload X-Ray CLI (`v1.0.0`, MIT) |
 | [orphan-reaper](./orphan-reaper/) | Claude marketplace, npm | Orphan development-process cleanup CLI |
 
 Install individual plugins from the same marketplace when you need their
 bundled executable or hooks:
 
 ```bash
+claude plugin install ferret@tomstack
 claude plugin install orphan-reaper@tomstack
 claude plugin install backup@tomstack
 claude plugin install chatgpt-share-dump@tomstack
