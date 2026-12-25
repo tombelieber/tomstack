@@ -6,3 +6,6 @@ docs/plans/
 __pycache__/
 *.pyc
 .tsbuildinfo
+tools/chrome-relay/.relay-daemon.json
+tools/chrome-relay/relay.config.json
+tools/chrome-relay/chrome-extension/config.json

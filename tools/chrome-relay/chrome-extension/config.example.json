@@ -1,0 +1,5 @@
+{
+  "wsUrl": "ws://127.0.0.1:47922/ext",
+  "httpBase": "http://127.0.0.1:47922",
+  "token": "AUTO_GENERATED_ON_HUB_START"
+}

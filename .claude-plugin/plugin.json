@@ -19,6 +19,7 @@
   "skills": [
     "./skills/engineering/auto-pilot",
     "./skills/engineering/batch-grill-me",
+    "./skills/engineering/chrome-relay",
     "./skills/engineering/impact-aware-qa",
     "./skills/engineering/local-first-agent-harness",
     "./skills/engineering/low-latency-game-engine",

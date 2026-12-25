@@ -9,6 +9,7 @@ install path.
 |---|---|---|
 | `auto-pilot` | `skills/engineering/auto-pilot` | [`tombelieber/codex-auto-pilot`](https://github.com/tombelieber/codex-auto-pilot) owns the installer, optional legacy history/receipts, and standalone Codex plugin; the active skill is guidance only |
 | `batch-grill-me` | `skills/engineering/batch-grill-me` | Bundled decision-clarification dependency, also distributed by `codex-auto-pilot` |
+| `chrome-relay` | `skills/engineering/chrome-relay` | Zero-dependency local MV3 Chrome Extension Hub, Stdio MCP server, and CLI under `tools/chrome-relay/` |
 | `impact-aware-qa` | `skills/engineering/impact-aware-qa` | [`tombelieber/impact-aware-qa`](https://github.com/tombelieber/impact-aware-qa) is a frozen historical distribution that redirects here |
 | `local-first-agent-harness` | `skills/engineering/local-first-agent-harness` | Promoted from the local agent skill library with Pillar 8 anti-decay budgets & $0 telemetry |
 | `low-latency-game-engine` | `skills/engineering/low-latency-game-engine` | New canonical playbook for zero-copy binary views, Transferable Workers, GPU sub-range uploads, SoA loops, and raw input latency |

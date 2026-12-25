@@ -1,0 +1,14 @@
+{
+  "port": 47922,
+  "defaultProfile": "personal",
+  "allowedHosts": [
+    "localhost",
+    "127.0.0.1",
+    "github.com",
+    "x.com",
+    "threads.com",
+    "www.threads.com",
+    "threads.net",
+    "www.threads.net"
+  ]
+}

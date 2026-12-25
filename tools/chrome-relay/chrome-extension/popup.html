@@ -1,0 +1,26 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Chrome Relay</title>
+    <style>
+      body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; width: 280px; margin: 0; padding: 14px; background: #0f172a; color: #f8fafc; }
+      h1 { font-size: 14px; margin: 0 0 10px; display: flex; align-items: center; justify-content: space-between; }
+      .badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 600; }
+      .ok { background: #14532d; color: #86efac; }
+      .off { background: #7f1d1d; color: #fca5a5; }
+      .row { font-size: 12px; color: #cbd5e1; margin: 8px 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .val { color: #f8fafc; font-weight: 600; }
+      input { width: 130px; padding: 4px 6px; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 12px; }
+      button { width: 100%; margin-top: 8px; padding: 7px 10px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; }
+      button:hover { background: #1d4ed8; }
+    </style>
+  </head>
+  <body>
+    <h1>Chrome Relay <span id="badge" class="badge off">Checking</span></h1>
+    <div class="row"><span>Profile alias</span><input id="profile" placeholder="personal" /></div>
+    <div class="row"><span>Owned tabs</span><span id="owned" class="val">0</span></div>
+    <button id="save">Save Alias &amp; Reconnect</button>
+    <script src="popup.js"></script>
+  </body>
+</html>

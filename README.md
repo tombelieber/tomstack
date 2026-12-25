@@ -11,7 +11,7 @@
 <p align="center">
   <a href="#install-the-skills"><strong>Install</strong></a>
   &nbsp;&bull;&nbsp;
-  <a href="#skills"><strong>14 Skills</strong></a>
+  <a href="#skills"><strong>16 Skills</strong></a>
   &nbsp;&bull;&nbsp;
   <a href="#standalone-tools-marketplace"><strong>Marketplace</strong></a>
   &nbsp;&bull;&nbsp;
@@ -21,7 +21,7 @@
 <p align="center">
   <a href="https://github.com/tombelieber/tomstack/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/tombelieber/tomstack?style=flat-square&color=4F46E5&logo=github&logoColor=white&label=Stars"></a>
   <a href="./package.json"><img alt="Version 0.7.0" src="https://img.shields.io/badge/Version-0.7.0-38BDF8?style=flat-square"></a>
-  <a href="./skills"><img alt="14 Promoted Skills" src="https://img.shields.io/badge/Skills-14%20Promoted-34D399?style=flat-square"></a>
+  <a href="./skills"><img alt="16 Promoted Skills" src="https://img.shields.io/badge/Skills-16%20Promoted-34D399?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-E3B341?style=flat-square"></a>
 </p>
 
@@ -84,6 +84,7 @@ npx skills@latest update <name>
 **Model-invoked**
 
 - **[batch-grill-me](./skills/engineering/batch-grill-me/SKILL.md):** Clarify consequential goal and spec decisions together before implementation.
+- **[chrome-relay](./skills/engineering/chrome-relay/SKILL.md):** Control signed-in Chrome profiles via a zero-dependency local MV3 extension hub with zero remote-debugging popups and compact DOM indexing ([runtime tool](./tools/chrome-relay/README.md)).
 - **[impact-aware-qa](./skills/engineering/impact-aware-qa/SKILL.md):** Choose the smallest sufficient repository verification without losing correctness.
 - **[local-first-agent-harness](./skills/engineering/local-first-agent-harness/SKILL.md):** Keep dev, check, test, and ship loops in seconds with anti-decay budgets and $0 telemetry.
 - **[low-latency-game-engine](./skills/engineering/low-latency-game-engine/SKILL.md):** Apply C++-grade zero-copy binary views, Transferable Workers, partial GPU uploads, SoA rings, and raw input latency locks.

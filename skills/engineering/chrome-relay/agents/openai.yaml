@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chrome Relay"
+  short_description: "Zero-popup MV3 Chrome relay for signed-in agent workflows"
+  default_prompt: "Use $chrome-relay to control signed-in Chrome profiles via the local zero-popup MV3 extension hub with compact DOM indexing and fail-closed host allowlists."
